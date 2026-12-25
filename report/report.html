@@ -2,28 +2,110 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Which dark stores earn their keep: an Instamart viability scorecard</title>
+  <title>Close stores, not whole cities: a keep, fix or exit scorecard for Instamart dark stores</title>
   <style>
     @page { margin: 18mm; }
-    body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
-    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
-    .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
-    th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
-    img { max-width: 100%; }
+    body { font: 10.5pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 6px; }
+    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 22px 0 6px; }
+    .sub, .note, figcaption { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
+    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; margin: 6px 0; }
+    th, td { border-bottom: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    figure { margin: 10px 0; } img { max-width: 100%; }
+    .box { border-left: 3px solid #c2540a; padding: 6px 12px; background: #fdf4ee; font-family: Helvetica, Arial, sans-serif; font-size: 10pt; }
+    .page { break-before: page; }
+    a { color: #a94700; }
   </style>
 </head>
 <body>
-  <h1>Which dark stores earn their keep: an Instamart viability scorecard</h1>
-  <p class="sub">An independent project on Swiggy by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by Swiggy.</p>
+  <h1>Close stores, not whole cities: a keep, fix or exit scorecard for Instamart dark stores</h1>
+  <p class="sub">An independent project on Swiggy by Aditya Gupta, B.Tech, NSUT. December 2026. Synthetic store data, shaped to public figures; not Swiggy's numbers.</p>
+
+  <div class="box">In a 200-store synthetic sample scaled to Instamart's public FY26 figures, the worst 20 stores lose <b>₹1.21 crore a month</b>, 49.7% of all store-level losses. A typical Tier 3 store needs <b>771 orders a day</b> to cover its costs; the median one gets 550. Only 6 of 26 cities have no store worth keeping, so most of the saving comes from closing or fixing single stores, not leaving cities.</div>
+
+  <h2>1. The question</h2>
+  <p>Instamart reached 1,240 dark stores across 133 cities by September 2026, and its adjusted EBITDA loss widened to ₹895 crore in Q2 FY27 on ₹9,230 crore of GOV (<a href="https://inc42.com/buzz/swiggy-q2-loss-narrows-16-yoy-to-%E2%82%B9922-cr-revenue-jumps-36/">Inc42</a>). On 8 and 9 December 2026, reports said it would exit about 10 mostly Tier 2 and Tier 3 cities; Swiggy called it a recalibration in select smaller markets (<a href="https://inc42.com/buzz/swiggy-jumps-nearly-10-amid-instamarts-plans-to-exit-10-cities/">Inc42</a>). The group's FY26 net loss was ₹4,154 crore, mostly from quick commerce.</p>
+  <p>The person making this call is an Instamart strategy or analytics manager. Their question, store by store: <b>does this store cover its own costs, and if not, is there one fix that closes the gap, or should it close?</b> A city-level view cannot answer it, because a city with one strong store and three weak ones looks like an average city.</p>
+
+  <h2>2. The data</h2>
+  <p>No public source gives store-level numbers, so the data is synthetic, generated with a fixed seed (<code>generate_dataset.py</code>):</p>
+  <table>
+    <tr><th>Table</th><th>Rows</th><th>What it holds</th></tr>
+    <tr><td>stores</td><td class="n">200</td><td>city, tier (90 Metro, 70 Tier 2, 40 Tier 3), age in months, items listed, open hours, trip distance, fixed cost a month</td></tr>
+    <tr><td>store_weeks</td><td class="n">2,400</td><td>12 weeks to 20 Dec 2026: orders, GOV, net revenue, delivery cost, other variable cost, late-night orders</td></tr>
+    <tr><td>fix_trials</td><td class="n">200</td><td>one past pilot per store (wider assortment, shorter hours or pooled riders, assigned at random), contribution per order before and after</td></tr>
+    <tr><td>store_clusters</td><td class="n">200</td><td>the demand-pattern cluster of each store (<code>model/cluster.py</code>)</td></tr>
+  </table>
+  <p>Calibration: 412 million Instamart orders in FY26 and 1,143 stores at year end come to about 990 orders per store per day; the sample averages 987. The average order value of about ₹700 is a third-party estimate (The Arc, via <a href="https://entrepreneurbus.com/zepto-vs-blinkit-vs-instamart/">Entrepreneur Bus</a>); the sample's is ₹687. Every unit cost is my assumption: 17% take rate plus ₹10 fee, 3% platform-funded discounts, ₹12 packing and payment, rider cost of ₹26 + ₹7 per km + an idle guarantee spread over the day's orders, and fixed costs of about ₹14 lakh (Metro), ₹9 lakh (Tier 2) and ₹4.8 lakh (Tier 3) a month.</p>
+
+  <h2>3. The method</h2>
+  <p><b>Contribution</b> per store per month = net revenue − delivery cost − other variable cost − fixed cost. It leaves out marketing, tech and head-office cost, so it is not comparable with adjusted EBITDA. <b>Break-even orders a day</b> = fixed cost ÷ 30 ÷ margin per order. Seven SQL queries on Neon Postgres do the work (<code>sql/queries.sql</code>); the scorecard query sets the band:</p>
+  <table>
+    <tr><th>Band</th><th>Rule</th></tr>
+    <tr><td>Keep</td><td>contribution is zero or more</td></tr>
+    <tr><td>Ramping</td><td>under 9 months old, losing today, but would cover its costs at the orders a mature store reaches (age adjustment from the measured ramp curve: 0.50 of mature orders under 3 months, 0.69 at 3 to 5)</td></tr>
+    <tr><td>Fix</td><td>losing, but moving its main driver to the tier median would close the gap</td></tr>
+    <tr><td>Exit</td><td>losing, and no single driver closes the gap</td></tr>
+  </table>
+  <p>The <b>main driver</b> is the one of three worth the most rupees if moved to the median mature store in the same tier: order density, basket size, or delivery cost per order. For the suggested fix, KMeans groups stores by demand pattern (orders, basket, delivery cost and late-night share, each against the tier median), then each group gets the fix with the best average result in past pilots.</p>
+
+  <h2 class="page">4. Findings</h2>
+  <p><b>Half the losses sit in 20 stores.</b> All store losses add up to ₹2.43 crore a month; the worst decile carries ₹1.21 crore of it (14 Tier 2, 5 Metro, 1 Tier 3). The sample as a whole makes ₹5.71 crore a month of contribution, driven by Metro stores.</p>
+  <figure><img src="stores.png" alt="Contribution a month for 200 stores, worst to best, coloured by band"><figcaption>Contribution a month per store, worst to best. 120 Keep, 7 Ramping, 29 Fix, 44 Exit. Synthetic data.</figcaption></figure>
+  <p><b>Tier 3 stores need more orders than they get.</b> Break-even is similar across tiers, because rent and staff fall with the city size, but the margin per order falls faster (₹52.7 Metro, ₹36.9 Tier 2, ₹20.8 Tier 3). 78% of Tier 3 stores are below break-even, against 51% in Tier 2 and 14% in Metro.</p>
+  <figure><img src="breakeven.png" alt="Median orders a day against break-even orders a day by tier"><figcaption>Break-even uses the tier's average fixed cost and order-weighted margin (tier_breakeven query).</figcaption></figure>
+  <table>
+    <tr><th>Tier</th><th class="n">Stores</th><th class="n">Median orders a day</th><th class="n">Break-even</th><th class="n">Below break-even</th></tr>
+    <tr><td>Metro</td><td class="n">90</td><td class="n">1,337</td><td class="n">887</td><td class="n">14.4%</td></tr>
+    <tr><td>Tier 2</td><td class="n">70</td><td class="n">832</td><td class="n">806</td><td class="n">51.4%</td></tr>
+    <tr><td>Tier 3</td><td class="n">40</td><td class="n">550</td><td class="n">771</td><td class="n">77.5%</td></tr>
+  </table>
+  <p><b>Most cities have a store worth keeping.</b> In 6 of 26 cities (all Tier 3) no store covers its costs: those are whole-city exit candidates. In the other 20, closing a city would also close profitable stores. Tier 2 city 05, for example, loses ₹11.2 lakh a month overall, but two of its seven stores make ₹2.6 lakh.</p>
+  <p><b>Age adjustment keeps young stores out of the red.</b> 25 stores under 9 months old lose money today. 7 of them would cover their costs at mature order levels and are banded Ramping instead of Fix or Exit.</p>
+  <p><b>Low density is the most common driver.</b> Of the 73 Fix and Exit stores, 40 are short on orders, 18 on basket size and 13 on delivery cost. 29 of the 73 can be fixed by one change (19 density, 8 basket, 2 delivery).</p>
+
+  <h2 class="page">5. Which fix, and how sensitive the answer is</h2>
+  <p><b>Clusters pick better fixes than one fix for all.</b> On held-out stores (30%, 60 stores), pilots that used the fix suggested for the store's cluster gained ₹5.2 per order (14 pilots), against ₹3.3 per order (19 pilots) for the single best fix, wider assortment, applied everywhere. The samples are small; this is a direction, not proof. I chose 4 clusters (silhouette 0.31) over 3 (0.32) because 3 folds the costly-delivery stores into the healthy ones.</p>
+  <table>
+    <tr><th>Cluster</th><th class="n">Stores</th><th>Best fix in pilots</th><th class="n">Gain per order</th></tr>
+    <tr><td>Late-night heavy</td><td class="n">33</td><td>Shorter hours</td><td class="n">₹11.0</td></tr>
+    <tr><td>Small baskets</td><td class="n">35</td><td>Wider assortment</td><td class="n">₹8.8</td></tr>
+    <tr><td>Costly delivery</td><td class="n">34</td><td>Pooled riders</td><td class="n">₹5.6</td></tr>
+    <tr><td>Close to tier median</td><td class="n">98</td><td>Wider assortment</td><td class="n">₹4.3</td></tr>
+  </table>
+  <p class="note">Gains are averages over every pilot in the cluster (fix_by_cluster query). For the held-out comparison above, fixes were picked on the 70% training split and scored on the other 30%.</p>
+  <p><b>Delivery cost per order moves the answer most.</b> Re-running the scorecard SQL with every store's costs changed (<code>model/sensitivity.py</code>):</p>
+  <table>
+    <tr><th>What-if, whole network</th><th class="n">Exit</th><th class="n">Fix</th><th class="n">Keep</th><th class="n">Tier 3 median break-even</th></tr>
+    <tr><td>Today</td><td class="n">44</td><td class="n">29</td><td class="n">120</td><td class="n">784</td></tr>
+    <tr><td>Delivery cost −₹10 per order</td><td class="n">13</td><td class="n">28</td><td class="n">151</td><td class="n">516</td></tr>
+    <tr><td>Delivery cost +₹15 per order</td><td class="n">112</td><td class="n">25</td><td class="n">60</td><td class="n">2,037</td></tr>
+    <tr><td>Basket +5%</td><td class="n">28</td><td class="n">28</td><td class="n">134</td><td class="n">640</td></tr>
+    <tr><td>Basket −5%</td><td class="n">61</td><td class="n">33</td><td class="n">101</td><td class="n">966</td></tr>
+  </table>
+  <p class="note">Break-even in this table is the median of the store-level break-evens, so it differs slightly from the tier figure in section 4.</p>
+  <p>₹10 off delivery cost per order turns 31 Exit stores into Keep or Fix. With Tier 3 margins near ₹21 per order, rider cost is the lever to test before any exit decision.</p>
+
+  <h2>6. Recommendation</h2>
+  <ol>
+    <li><b>Decide store by store, every week.</b> The Instamart analytics team runs the scorecard weekly; city leads review Fix and Exit stores. Exit a whole city only when no store in it covers its costs (6 of 26 here). Expected impact in this sample: closing the 44 Exit stores removes ₹1.53 crore of monthly losses without leaving 20 cities.</li>
+    <li><b>Give Fix stores one fix and eight weeks.</b> Use the cluster's best fix (shorter hours, wider assortment or pooled riders). Test it as a matched pilot: treated Fix stores against untreated Fix stores in the same cluster and tier, success = contribution per order, guardrails = delivery-time promise and cancelled orders. Exit if the gap has not closed by half.</li>
+    <li><b>Never close a store under 9 months on today's numbers.</b> Band it Ramping and check it against the ramp curve at 9 months.</li>
+    <li><b>Price rider cost before closing Tier 3 stores.</b> A ₹10 per order cut changes more bands than any other lever; the supply team should test pooled riders with food delivery in two Tier 3 cities first.</li>
+  </ol>
+
+  <h2>7. Limitations</h2>
+  <ul>
+    <li>All store data is synthetic. Unit costs are my assumptions; only the scale (orders per store per day, basket size, store and city counts) comes from public figures, and the basket size is a third-party estimate.</li>
+    <li>Margin per order is held fixed when orders change, so the scorecard understates how much denser stores gain from spreading rider idle time.</li>
+    <li>Contribution leaves out marketing, tech and head-office cost, and the shift to an inventory-led model from mid-Q3 FY27 will change the margin structure.</li>
+    <li>Exiting a store has costs not modelled here: lost shoppers, lease exits and the effect on Swiggy One members who use both food and Instamart.</li>
+    <li>The cluster comparison rests on 14 and 19 held-out pilots.</li>
+  </ul>
+
+  <h2>How I used AI</h2>
+  <p>Claude wrote the first drafts of the generator, the SQL, the clustering script and the prototype. I checked the calibration by hand (987 orders per store per day against the 988 implied by 412 million orders and 1,143 stores) and wrote three scenario tests that run the scorecard SQL on made-up stores. One correction: the first SQL divided by a fixed 84 days, which made a one-week test store look like it took 67 orders a day instead of 800; days now come from the weeks each store has data for.</p>
+  <p class="note">Not affiliated with or endorsed by Swiggy. Sources: RESEARCH.md links above. Code: sql/queries.sql, model/, tests/.</p>
 </body>
 </html>

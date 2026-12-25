@@ -1,0 +1,34 @@
+{
+  "k": 4,
+  "silhouette": 0.312,
+  "silhouette_by_k": {
+    "3": 0.319,
+    "4": 0.312,
+    "5": 0.264,
+    "6": 0.262
+  },
+  "baseline_fix": "assortment",
+  "baseline_gain_per_order": 3.3,
+  "baseline_n": 19,
+  "cluster_gain_per_order": 5.2,
+  "cluster_n": 14,
+  "test_stores": 60,
+  "clusters": {
+    "Small baskets": {
+      "stores": 35,
+      "suggested_fix": "assortment"
+    },
+    "Close to tier median": {
+      "stores": 98,
+      "suggested_fix": "assortment"
+    },
+    "Late-night heavy": {
+      "stores": 33,
+      "suggested_fix": "hours"
+    },
+    "Costly delivery": {
+      "stores": 34,
+      "suggested_fix": "rider_model"
+    }
+  }
+}

@@ -77,6 +77,19 @@ def run(name: str, eng=None) -> pd.DataFrame:
         return pd.read_sql(text(queries()[name]), con)
 
 
+def run_with(setup: list[str], name: str, eng=None) -> pd.DataFrame:
+    """Run a named query on what-if tables: temp tables made by `setup` shadow the real ones, and the transaction
+    is rolled back, so nothing on Neon changes."""
+    with (eng or engine()).connect() as con:
+        tx = con.begin()
+        con.execute(text(f'SET LOCAL search_path TO "{SCHEMA}"'))
+        for sql in setup:
+            con.execute(text(sql))
+        df = pd.read_sql(text(queries()[name]), con)
+        tx.rollback()
+    return df
+
+
 if __name__ == "__main__":
     import sys
     eng = engine()

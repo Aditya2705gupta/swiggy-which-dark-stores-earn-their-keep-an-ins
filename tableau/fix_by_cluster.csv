@@ -1,0 +1,13 @@
+cluster_name,fix,pilots,gain_per_order,fix_rank
+Close to tier median,assortment,36,4.3,1
+Close to tier median,rider_model,31,3.5,2
+Close to tier median,hours,31,0.6,3
+Costly delivery,rider_model,10,5.6,1
+Costly delivery,assortment,13,4.0,2
+Costly delivery,hours,11,1.2,3
+Late-night heavy,hours,8,11.0,1
+Late-night heavy,rider_model,12,3.5,2
+Late-night heavy,assortment,13,2.9,3
+Small baskets,assortment,14,8.8,1
+Small baskets,rider_model,15,2.2,2
+Small baskets,hours,6,0.1,3

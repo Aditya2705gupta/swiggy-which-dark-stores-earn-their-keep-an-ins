@@ -1,23 +1,27 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "data",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
+    "kind": "synthetic",
     "urls": [],
-    "why": ""
+    "why": "No public store-level source: Swiggy's robots.txt blocks its press PDFs, Eternal's results load PDFs via JavaScript, and Apple's robots.txt now blocks the App Store review RSS, so per-store data is synthetic (checked 2026-12-25)."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "Close stores, not whole cities: a keep, fix or exit scorecard for Instamart dark stores",
+  "summary": "Instamart is exiting about 10 smaller cities while its quick-commerce loss widened to ₹895 crore in Q2 FY27. I built a store-level scorecard on 200 synthetic dark stores, calibrated to public FY26 scale, that bands each store keep, ramping, fix or exit and names the driver behind each loss. In this sample the bottom 10% of stores lose ₹1.21 crore a month, half of all store losses.",
+  "pitch": "I built a dark-store scorecard for Instamart that bands each store keep, fix or exit and names its loss driver. In my synthetic sample, 20 stores make half the losses; only 6 of 26 cities justify exiting.",
+  "headlineMetric": "Bottom 10% of stores lose ₹1.21 crore a month (49.7% of store losses); Tier 3 break-even 771 orders a day against a median of 550",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Tableau",
+    "ML (store clustering)",
+    "Business analysis",
+    "Product thinking"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "Instamart is deciding which small cities and stores to exit, but city averages hide which stores are fixable.",
+    "evidence": "Q2 FY27 Instamart adjusted EBITDA loss of ₹895 crore across 1,240 dark stores, and a Dec 2026 plan to exit about 10 smaller cities.",
+    "solution": "A scorecard that bands every store keep, ramping, fix or exit, names its loss driver, and suggests the fix that worked for similar stores.",
+    "tryFirst": "Tap \"Place order\" in the phone, then flip to the Instamart team view and drag the delivery cost slider."
   }
 }

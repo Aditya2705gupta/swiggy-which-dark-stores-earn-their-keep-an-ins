@@ -1,0 +1,201 @@
+store_id,cluster,cluster_name,suggested_fix
+S001,3,Costly delivery,rider_model
+S002,3,Costly delivery,rider_model
+S003,1,Close to tier median,assortment
+S004,1,Close to tier median,assortment
+S005,1,Close to tier median,assortment
+S006,1,Close to tier median,assortment
+S007,1,Close to tier median,assortment
+S008,1,Close to tier median,assortment
+S009,1,Close to tier median,assortment
+S010,1,Close to tier median,assortment
+S011,1,Close to tier median,assortment
+S012,1,Close to tier median,assortment
+S013,1,Close to tier median,assortment
+S014,1,Close to tier median,assortment
+S015,1,Close to tier median,assortment
+S016,1,Close to tier median,assortment
+S017,3,Costly delivery,rider_model
+S018,1,Close to tier median,assortment
+S019,2,Late-night heavy,hours
+S020,1,Close to tier median,assortment
+S021,1,Close to tier median,assortment
+S022,3,Costly delivery,rider_model
+S023,1,Close to tier median,assortment
+S024,2,Late-night heavy,hours
+S025,1,Close to tier median,assortment
+S026,0,Small baskets,assortment
+S027,1,Close to tier median,assortment
+S028,1,Close to tier median,assortment
+S029,1,Close to tier median,assortment
+S030,0,Small baskets,assortment
+S031,1,Close to tier median,assortment
+S032,1,Close to tier median,assortment
+S033,1,Close to tier median,assortment
+S034,3,Costly delivery,rider_model
+S035,3,Costly delivery,rider_model
+S036,1,Close to tier median,assortment
+S037,1,Close to tier median,assortment
+S038,0,Small baskets,assortment
+S039,1,Close to tier median,assortment
+S040,0,Small baskets,assortment
+S041,3,Costly delivery,rider_model
+S042,2,Late-night heavy,hours
+S043,1,Close to tier median,assortment
+S044,2,Late-night heavy,hours
+S045,1,Close to tier median,assortment
+S046,0,Small baskets,assortment
+S047,3,Costly delivery,rider_model
+S048,2,Late-night heavy,hours
+S049,1,Close to tier median,assortment
+S050,1,Close to tier median,assortment
+S051,1,Close to tier median,assortment
+S052,2,Late-night heavy,hours
+S053,3,Costly delivery,rider_model
+S054,0,Small baskets,assortment
+S055,1,Close to tier median,assortment
+S056,3,Costly delivery,rider_model
+S057,1,Close to tier median,assortment
+S058,3,Costly delivery,rider_model
+S059,1,Close to tier median,assortment
+S060,0,Small baskets,assortment
+S061,1,Close to tier median,assortment
+S062,0,Small baskets,assortment
+S063,2,Late-night heavy,hours
+S064,2,Late-night heavy,hours
+S065,0,Small baskets,assortment
+S066,1,Close to tier median,assortment
+S067,1,Close to tier median,assortment
+S068,1,Close to tier median,assortment
+S069,3,Costly delivery,rider_model
+S070,3,Costly delivery,rider_model
+S071,2,Late-night heavy,hours
+S072,0,Small baskets,assortment
+S073,1,Close to tier median,assortment
+S074,2,Late-night heavy,hours
+S075,2,Late-night heavy,hours
+S076,1,Close to tier median,assortment
+S077,1,Close to tier median,assortment
+S078,0,Small baskets,assortment
+S079,1,Close to tier median,assortment
+S080,0,Small baskets,assortment
+S081,3,Costly delivery,rider_model
+S082,1,Close to tier median,assortment
+S083,1,Close to tier median,assortment
+S084,3,Costly delivery,rider_model
+S085,0,Small baskets,assortment
+S086,1,Close to tier median,assortment
+S087,1,Close to tier median,assortment
+S088,1,Close to tier median,assortment
+S089,2,Late-night heavy,hours
+S090,0,Small baskets,assortment
+S091,1,Close to tier median,assortment
+S092,1,Close to tier median,assortment
+S093,1,Close to tier median,assortment
+S094,1,Close to tier median,assortment
+S095,2,Late-night heavy,hours
+S096,1,Close to tier median,assortment
+S097,3,Costly delivery,rider_model
+S098,1,Close to tier median,assortment
+S099,0,Small baskets,assortment
+S100,1,Close to tier median,assortment
+S101,1,Close to tier median,assortment
+S102,1,Close to tier median,assortment
+S103,0,Small baskets,assortment
+S104,1,Close to tier median,assortment
+S105,0,Small baskets,assortment
+S106,1,Close to tier median,assortment
+S107,0,Small baskets,assortment
+S108,0,Small baskets,assortment
+S109,2,Late-night heavy,hours
+S110,3,Costly delivery,rider_model
+S111,2,Late-night heavy,hours
+S112,1,Close to tier median,assortment
+S113,1,Close to tier median,assortment
+S114,1,Close to tier median,assortment
+S115,2,Late-night heavy,hours
+S116,1,Close to tier median,assortment
+S117,1,Close to tier median,assortment
+S118,0,Small baskets,assortment
+S119,1,Close to tier median,assortment
+S120,3,Costly delivery,rider_model
+S121,1,Close to tier median,assortment
+S122,3,Costly delivery,rider_model
+S123,3,Costly delivery,rider_model
+S124,0,Small baskets,assortment
+S125,0,Small baskets,assortment
+S126,2,Late-night heavy,hours
+S127,2,Late-night heavy,hours
+S128,0,Small baskets,assortment
+S129,2,Late-night heavy,hours
+S130,3,Costly delivery,rider_model
+S131,0,Small baskets,assortment
+S132,0,Small baskets,assortment
+S133,3,Costly delivery,rider_model
+S134,2,Late-night heavy,hours
+S135,1,Close to tier median,assortment
+S136,1,Close to tier median,assortment
+S137,0,Small baskets,assortment
+S138,1,Close to tier median,assortment
+S139,1,Close to tier median,assortment
+S140,1,Close to tier median,assortment
+S141,2,Late-night heavy,hours
+S142,3,Costly delivery,rider_model
+S143,0,Small baskets,assortment
+S144,2,Late-night heavy,hours
+S145,2,Late-night heavy,hours
+S146,1,Close to tier median,assortment
+S147,1,Close to tier median,assortment
+S148,2,Late-night heavy,hours
+S149,1,Close to tier median,assortment
+S150,3,Costly delivery,rider_model
+S151,2,Late-night heavy,hours
+S152,1,Close to tier median,assortment
+S153,1,Close to tier median,assortment
+S154,0,Small baskets,assortment
+S155,2,Late-night heavy,hours
+S156,1,Close to tier median,assortment
+S157,3,Costly delivery,rider_model
+S158,0,Small baskets,assortment
+S159,2,Late-night heavy,hours
+S160,1,Close to tier median,assortment
+S161,1,Close to tier median,assortment
+S162,2,Late-night heavy,hours
+S163,3,Costly delivery,rider_model
+S164,1,Close to tier median,assortment
+S165,1,Close to tier median,assortment
+S166,2,Late-night heavy,hours
+S167,1,Close to tier median,assortment
+S168,1,Close to tier median,assortment
+S169,0,Small baskets,assortment
+S170,1,Close to tier median,assortment
+S171,3,Costly delivery,rider_model
+S172,1,Close to tier median,assortment
+S173,0,Small baskets,assortment
+S174,0,Small baskets,assortment
+S175,1,Close to tier median,assortment
+S176,1,Close to tier median,assortment
+S177,0,Small baskets,assortment
+S178,3,Costly delivery,rider_model
+S179,1,Close to tier median,assortment
+S180,3,Costly delivery,rider_model
+S181,3,Costly delivery,rider_model
+S182,2,Late-night heavy,hours
+S183,1,Close to tier median,assortment
+S184,1,Close to tier median,assortment
+S185,1,Close to tier median,assortment
+S186,2,Late-night heavy,hours
+S187,1,Close to tier median,assortment
+S188,1,Close to tier median,assortment
+S189,1,Close to tier median,assortment
+S190,3,Costly delivery,rider_model
+S191,0,Small baskets,assortment
+S192,1,Close to tier median,assortment
+S193,1,Close to tier median,assortment
+S194,1,Close to tier median,assortment
+S195,3,Costly delivery,rider_model
+S196,3,Costly delivery,rider_model
+S197,0,Small baskets,assortment
+S198,2,Late-night heavy,hours
+S199,2,Late-night heavy,hours
+S200,3,Costly delivery,rider_model

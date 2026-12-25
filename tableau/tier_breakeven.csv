@@ -1,0 +1,4 @@
+city_tier,stores,median_orders_day,margin_po,avg_fixed_cost_month,breakeven_orders_day,pct_below_breakeven
+Tier 3,40,550.0,20.8,480925.0,771.0,77.5
+Tier 2,70,832.0,36.9,891743.0,806.0,51.4
+Metro,90,1337.0,52.7,1402189.0,887.0,14.4

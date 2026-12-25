@@ -1,0 +1,72 @@
+{
+  "base": {
+    "bands": {
+      "Keep": 120,
+      "Exit": 44,
+      "Fix": 29,
+      "Ramping": 7
+    },
+    "breakeven_median_by_tier": {
+      "Metro": 888.0,
+      "Tier 2": 806.0,
+      "Tier 3": 784.0
+    },
+    "contribution_month": 57076064
+  },
+  "delivery +15": {
+    "bands": {
+      "Exit": 112,
+      "Keep": 60,
+      "Fix": 25,
+      "Ramping": 3
+    },
+    "breakeven_median_by_tier": {
+      "Metro": 1244.0,
+      "Tier 2": 1360.0,
+      "Tier 3": 2037.0
+    },
+    "contribution_month": -31792470
+  },
+  "delivery -10": {
+    "bands": {
+      "Keep": 151,
+      "Fix": 28,
+      "Exit": 13,
+      "Ramping": 8
+    },
+    "breakeven_median_by_tier": {
+      "Metro": 745.0,
+      "Tier 2": 634.0,
+      "Tier 3": 516.0
+    },
+    "contribution_month": 116321748
+  },
+  "basket +5%": {
+    "bands": {
+      "Keep": 134,
+      "Fix": 28,
+      "Exit": 28,
+      "Ramping": 10
+    },
+    "breakeven_median_by_tier": {
+      "Metro": 808.0,
+      "Tier 2": 714.0,
+      "Tier 3": 640.0
+    },
+    "contribution_month": 85579090
+  },
+  "basket -5%": {
+    "bands": {
+      "Keep": 101,
+      "Exit": 61,
+      "Fix": 33,
+      "Ramping": 5
+    },
+    "breakeven_median_by_tier": {
+      "Metro": 984.0,
+      "Tier 2": 920.0,
+      "Tier 3": 966.0
+    },
+    "contribution_month": 28573038
+  }
+}

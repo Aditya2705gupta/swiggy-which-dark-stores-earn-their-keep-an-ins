@@ -1,24 +1,247 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Which dark stores earn their keep: an Instamart viability scorecard</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    /* Hub design master (templates/design/tokens.css), accent set to a Swiggy orange dark enough for AA text. */
+    :root {
+      --font: "Plus Jakarta Sans", -apple-system, "Segoe UI", Arial, sans-serif;
+      --bg: #f1f4f7; --surface: #fff; --surface-2: #e9eef2; --line: rgba(5, 54, 89, .1); --line-strong: #ccd3db;
+      --text: #0a1317; --text-2: #445564; --text-3: #5f6f7d;
+      --accent: #c2540a; --accent-ink: #fff; --accent-soft: #fdeee3; --accent-text: #a94700;
+      --pos: #0d7a24; --pos-soft: #dff2e3; --warn: #753f07; --warn-soft: #fbf0d0; --neg: #b3112e; --neg-soft: #fbe3e6;
+      --info: #1456b8; --info-soft: #e3edfb;
+      --track: #e1e6eb; --bar: #a4b0bc; --focus: #0064e0;
+      --stage: #0a1317; --on-stage: #fff; --on-stage-2: rgba(255, 255, 255, .64); --stage-line: rgba(255, 255, 255, .14); --stage-accent: #ff9a4d;
+      --slate: #26303d;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .1);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .1), 0 2px 12px rgba(0, 0, 0, .1);
+      --shadow-high: 0 2px 2px rgba(0, 0, 0, .1), 0 8px 24px rgba(0, 0, 0, .1);
+      --shadow-device: 0 12px 24px rgba(0, 0, 0, .2), 0 40px 80px rgba(0, 0, 0, .35);
+      --panel: var(--surface);
+      /* the phone keeps Swiggy's own light look in both themes */
+      --sw-orange: #fc8019; --sw-btn: #c2540a; --sw-bg: #f2f3f5; --sw-text: #02060c; --sw-text-2: #5d6168; --sw-line: #e7e8ea;
+      --sw-green: #1b8a3a; --sw-red: #c2282f;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111112; --surface: #1f1f22; --surface-2: #28292c; --line: rgba(242, 244, 246, .1); --line-strong: #494d53;
+      --text: #dfe2e5; --text-2: #b0b5bb; --text-3: #8f959d;
+      --accent: #f08a3c; --accent-ink: #1a0d02; --accent-soft: #3a2414; --accent-text: #ffad6b;
+      --pos: #5cc08f; --pos-soft: #16291e; --warn: #f2c00b; --warn-soft: #2e2711; --neg: #ff8a93; --neg-soft: #3a1d20;
+      --info: #8fb8ff; --info-soft: #18243a;
+      --track: #2c2e33; --bar: #6f747c; --focus: #3e9efb; --stage: #000; --slate: #090b10;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .2);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .2), 0 2px 12px rgba(0, 0, 0, .2);
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
-    dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/20px var(--font); }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .num, td.n, th.n { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    h2 { font-size: 17px; line-height: 24px; font-weight: 700; margin: 0 0 12px; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+    .topbar h1 { font-size: 17px; line-height: 24px; font-weight: 700; margin: 0; }
+    .topbar .sub { color: var(--text-2); font-size: 12px; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; height: 36px; padding: 0 16px; cursor: pointer; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+    .btn:hover { background: var(--surface-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+    .btn-accent:hover { background: var(--accent); filter: brightness(1.06); }
+
+    .switch { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 0; padding: 0; background: var(--line-strong); cursor: pointer; flex: none; }
+    .switch .knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .switch[aria-checked="true"] .knob { transform: translateX(14px); }
+    @media (prefers-reduced-motion: no-preference) { .switch .knob { transition: transform .175s cubic-bezier(.24, 1, .4, 1); } }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+
+    /* the stage: the one dark band */
+    .stage { background: var(--stage); color: var(--on-stage); }
+    .stage .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid var(--stage-line); border-radius: 99px; font-size: 12px; color: var(--on-stage-2); }
+    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-accent); }
+    .headline { font-size: 38px; line-height: 46px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 24px; max-width: 560px; }
+    .stat { display: flex; align-items: center; gap: 14px; margin: 0; }
+    .stat > span { flex: 1; min-width: 0; }
+    .stat b { font-size: 42px; line-height: 52px; font-weight: 400; letter-spacing: -.02em; color: var(--stage-accent); font-variant-numeric: tabular-nums; flex: none; }
+    .stat span { font-size: 14px; font-weight: 500; }
+    .stat small { display: block; font-size: 12px; color: var(--on-stage-2); font-weight: 400; }
+    .story { background: var(--surface); color: var(--text); border-radius: 16px; box-shadow: var(--shadow-med); padding: 20px 24px; display: grid; gap: 16px; }
+    .flow-row { display: grid; grid-template-columns: 48px 1fr; gap: 8px; align-items: start; }
+    .flow-row + .flow-row { border-top: 1px solid var(--line); padding-top: 16px; }
+    .flow-label { font-size: 12px; font-weight: 700; color: var(--text-2); padding-top: 4px; }
+    .flow-label.fix { color: var(--pos); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 12px; }
+    .flow li { position: relative; padding: 30px 12px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; flex: 1 1 0; min-width: 84px; max-width: 150px; }
+    .flow li::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); box-sizing: border-box; }
+    .flow li::after { content: ""; position: absolute; top: 11px; left: 30px; right: 6px; height: 2px; border-radius: 1px; background: var(--line-strong); }
+    .flow li:last-child::after { display: none; }
+    .flow li.bad { color: var(--neg); } .flow li.bad::before { border-color: var(--neg); background: var(--neg-soft); }
+    .flow li.bad::after { background: var(--neg); opacity: .5; }
+    .flow li.new { font-weight: 700; } .flow li.new::before { background: var(--text); border-color: var(--text); }
+    .flow li.good { color: var(--pos); font-weight: 700; } .flow li.good::before { background: var(--pos); border-color: var(--pos); }
+    .flow-note { margin: 0 0 0 56px; font-size: 12px; color: var(--text-2); min-height: 32px; }
+
+    .switchbar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 32px; padding-bottom: 24px; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; box-shadow: var(--shadow-low); }
+    .viewswitch .side { color: var(--text-2); cursor: pointer; font-weight: 500; }
+    .viewswitch .side.on { color: var(--text); font-weight: 700; }
+    .live { margin: 0; font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live b { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #0d8626; box-shadow: 0 0 0 4px var(--pos-soft); }
+    main.wrap { padding-bottom: 64px; }
+    .side-tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; margin-bottom: 8px; background: var(--accent-soft); color: var(--accent-text); }
+    .team .side-tag { background: var(--surface-2); color: var(--text); }
+
+    /* customer view: the phone first, the controls beside it */
+    .cust:not([hidden]) { display: grid; grid-template-columns: 376px minmax(0, 560px); gap: 56px; align-items: start; }
+    .lbl { font-weight: 600; font-size: 13px; margin: 0 0 6px; display: block; color: var(--text-2); }
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--surface); margin-bottom: 14px; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label { padding: 7px 14px; cursor: pointer; font-size: 14px; font-weight: 500; border-left: 1px solid var(--line-strong); }
+    .seg label:first-of-type { border-left: 0; }
+    .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
+    .seg input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .howto { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-low); padding: 14px 16px 14px 64px; min-height: 84px; font-size: 15px; font-weight: 500; margin: 2px 0 16px; }
+    .howto::before { content: ""; position: absolute; left: 16px; top: 14px; width: 36px; height: 36px; border-radius: 9px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='20' x='5' y='2' rx='2' ry='2'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E") center / 18px no-repeat; }
+    .howto b { display: block; font-size: 12px; color: var(--accent-text); font-weight: 700; margin-bottom: 2px; }
+    .record { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .record li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 14px; min-height: 44px; }
+    .record li:first-child { border-top: 0; }
+    .record li > b { font-weight: 500; color: var(--text-2); }
+    .record li span small { display: block; color: var(--text-2); font-size: 12px; }
+    .record li.now { background: var(--accent-soft); }
+    .record .neg { color: var(--neg); font-weight: 600; } .record .pos { color: var(--pos); font-weight: 600; }
+    .record-head { font-size: 12px; font-weight: 700; color: var(--text-2); margin: 0 0 6px; }
+    @media (prefers-reduced-motion: no-preference) { .pulse { animation: nudge 1.6s ease-in-out infinite; } }
+    @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(194, 84, 10, .5); } 50% { box-shadow: 0 0 0 6px rgba(194, 84, 10, 0); } }
+
+    /* the phone: an Instamart cart, always light */
+    .phone { position: relative; width: 360px; height: 720px; border: 8px solid #0d0d0f; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; background: var(--sw-bg); color: var(--sw-text); box-shadow: var(--shadow-device); order: -1; }
+    .phone > * { flex-shrink: 0; }
+    .ph-status { display: flex; justify-content: space-between; padding: 8px 20px 4px; font-size: 12px; font-weight: 700; background: #fff; }
+    .appbar { display: flex; align-items: center; gap: 10px; padding: 6px 14px 10px; background: #fff; border-bottom: 1px solid var(--sw-line); }
+    .appbar img { height: 18px; width: auto; display: block; }
+    .appbar .im { font-size: 13px; font-weight: 800; color: var(--sw-text); letter-spacing: -.01em; }
+    .appbar span.where { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--sw-text-2); }
+    .eta { background: #fff; padding: 10px 16px 12px; display: flex; align-items: baseline; gap: 8px; }
+    .eta b { font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; }
+    .eta span { font-size: 12px; color: var(--sw-text-2); font-weight: 600; }
+    .ph-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .screen { padding: 10px 12px 12px; display: grid; gap: 10px; }
+    .sw-card { background: #fff; border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; font-size: 13px; line-height: 18px; }
+    .sw-card h3 { margin: 0; font-size: 14px; font-weight: 800; }
+    .sw-sub { color: var(--sw-text-2); font-size: 12px; }
+    .sw-note { display: flex; gap: 10px; align-items: center; }
+    .sw-note svg { flex: none; color: var(--sw-orange); }
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .item .nm { font-weight: 600; }
+    .item.oos .nm, .item.oos .pr { color: #9aa0a6; text-decoration: line-through; }
+    .item .tag { font-size: 11px; font-weight: 700; color: var(--sw-red); text-decoration: none; display: block; }
+    .item .pr { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bill { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 13px; }
+    .bill .t { font-weight: 800; border-top: 1px dashed var(--sw-line); padding-top: 6px; }
+    .ph-pay { background: #fff; border-top: 1px solid var(--sw-line); padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+    .ph-pay .amt { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .ph-pay .amt small { display: block; font-size: 11px; font-weight: 600; color: var(--sw-text-2); }
+    .sw-btn { margin-left: auto; border: 0; border-radius: 12px; padding: 12px 20px; font: 700 15px var(--font); background: var(--sw-btn); color: #fff; cursor: pointer; }
+    .sw-btn:disabled { background: #9aa0a6; cursor: default; }
+    .done-card { background: #e8f6ec; color: #11562a; }
+    .done-card h3 { color: #11562a; }
+    .phone :focus-visible { outline: 2px solid var(--sw-btn); outline-offset: 2px; }
+    .ph-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #fff; border-top: 1px solid var(--sw-line); padding: 8px 0 10px; font-size: 11px; color: var(--sw-text-2); text-align: center; font-weight: 600; }
+    .ph-nav .on { color: var(--sw-btn); font-weight: 800; }
+    .ph-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ph-chip { border: 1px solid var(--sw-line); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+
+    /* team view: flat cards, dark "internal" title bars */
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .panel + .panel, .grid2 + .panel, .panel + .grid2 { margin-top: 16px; }
+    .panel-bar { background: var(--slate); color: #fff; padding: 10px 18px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .panel-bar span { font-weight: 400; opacity: .8; }
+    .panel-body { padding: 18px; }
+    .src-note { margin: 0 0 16px; padding: 8px 12px; background: var(--warn-soft); color: var(--warn); border-radius: 8px; font-size: 13px; min-height: 36px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin-bottom: 16px; }
+    select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); }
+    input[type=range] { width: 180px; accent-color: var(--accent); height: 36px; margin: 0; }
+    .lbl output { color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-bottom: 16px; }
+    .kpi { padding: 12px 12px 8px 0; min-width: 0; }
+    .kpi + .kpi { padding-left: 16px; border-left: 1px solid var(--line); }
+    .kpi .label { font-size: 13px; color: var(--text-2); }
+    .kpi b { display: block; font-size: 29px; line-height: 36px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .kpi .note { font-size: 12px; color: var(--text-2); min-height: 16px; }
+    .kpi.hl b { color: var(--accent-text); }
+    .bands { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 10px 0 4px; background: var(--track); }
+    .bands i { display: block; height: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-2); padding: 6px 8px; border-bottom: 1px solid var(--line-strong); }
+    td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    .sub { color: var(--text-2); font-size: 12px; }
+    .meter { width: 90px; height: 8px; background: var(--track); border-radius: 4px; position: relative; margin-top: 4px; margin-left: auto; }
+    .meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--bar); }
+    .meter i.under { background: var(--neg); }
+    .meter u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+    .badge.Keep { background: var(--pos-soft); color: var(--pos); }
+    .badge.Ramping { background: var(--info-soft); color: var(--info); }
+    .badge.Fix { background: var(--warn-soft); color: var(--warn); }
+    .badge.Exit { background: var(--neg-soft); color: var(--neg); }
+    .neg { color: var(--neg); } .pos { color: var(--pos); }
+    .more { margin-top: 12px; }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .grid2 .panel + .panel { margin-top: 0; }
+    .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+    .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .verify li { margin-bottom: 4px; }
+    .verify a { color: var(--accent-text); font-weight: 600; }
+    .empty { color: var(--text-2); padding: 16px 0; }
+    dialog { background: var(--surface); color: var(--text); border: 0; border-radius: 16px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: var(--shadow-high); }
+    dialog dt { font-weight: 700; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
+
+    @media (max-width: 1000px) {
+      .stage .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+      .headline { font-size: 30px; line-height: 38px; }
+      .cust:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .phone { margin: 0 auto; }
+      .grid2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .wrap { padding: 0 12px; }
+      .topbar .sub { display: none; }
+      .flow-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .flow-note { margin-left: 0; }
+      .flow li { min-width: 72px; }
+      .story { padding: 16px; }
+      .stat { flex-wrap: wrap; }
+      .stat b { font-size: 34px; line-height: 42px; }
+      .kpis { grid-template-columns: minmax(0, 1fr); }
+      .kpi + .kpi { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .hide-sm { display: none; }
+      td, th { padding: 7px 4px; }
+      .meter { width: 56px; }
+      .panel-body { padding: 12px; }
+      .phone { width: 100%; max-width: 360px; height: 680px; }
+      .record li { grid-template-columns: 110px 1fr; }
+      .viewswitch { gap: 8px; padding: 8px 12px; }
+      .viewswitch .side { font-size: 13px; white-space: nowrap; }
+      .seg label { padding: 7px 10px; font-size: 13px; }
+      input[type=range] { width: 100%; }
+      .controls > div { flex: 1 1 140px; }
+    }
   </style>
   <script>
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
@@ -40,44 +263,402 @@
       };
       document.head.append(s);
     }
+    // Light by default; dark only if the visitor chose it before.
+    document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
   </script>
 </head>
 <body>
-  <header>
-    <h1>Which dark stores earn their keep: an Instamart viability scorecard</h1>
-    <button class="btn" id="about">About</button>
-    <button class="btn btn-blue" id="g-start">Guide me</button>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span>
+      <h1>Dark store scorecard</h1>
+      <span class="sub">Data prototype for Swiggy Instamart, synthetic data</span>
+      <div class="actions">
+        <span class="theme">Dark theme <button class="switch" id="themetoggle" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button></span>
+        <button class="btn btn-accent" id="g-start">Guide me</button>
+        <button class="btn" id="about">About</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
+
+  <section class="stage" aria-label="The finding">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Instamart dark stores, 200-store synthetic sample, 12 weeks</p>
+        <h2 class="headline" id="headline">Close stores, not whole cities: most losses sit in a few stores</h2>
+        <p class="stat"><b id="s-num">–</b><span id="s-text">lost a month by the bottom 10% of stores<small id="s-small">synthetic data</small></span></p>
+      </div>
+      <div class="story" aria-label="The problem and the fix">
+        <div class="flow-row">
+          <span class="flow-label">Today</span>
+          <ol class="flow">
+            <li>Monthly P&amp;L by city</li><li class="bad">Small stores averaged together</li><li class="bad">Keep or exit the whole city</li><li class="bad">Fixable stores closed, others kept</li>
+          </ol>
+        </div>
+        <div class="flow-row">
+          <span class="flow-label fix">Fix</span>
+          <ol class="flow">
+            <li>Weekly P&amp;L per store</li><li class="new">Band adjusted for store age</li><li class="new">Main loss driver named</li><li class="good">Keep, fix or exit each store</li>
+          </ol>
+        </div>
+        <p class="flow-note" id="flow-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap switchbar">
+    <div class="viewswitch">
+      <span class="side side-c on" data-view="cust">Customer view</span>
+      <button class="switch" id="viewtoggle" role="switch" aria-checked="false" aria-label="Show the Instamart team view"><span class="knob"></span></button>
+      <span class="side side-t" data-view="team">Instamart team view</span>
+    </div>
+    <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> <span id="live-hint">One shopper at a store the scorecard marks "Fix".</span></p>
+  </div>
+
+  <main class="wrap">
+    <section class="cust" id="cust" aria-labelledby="cust-title">
+      <div>
+        <span class="side-tag">Customer view</span>
+        <h2 id="cust-title">One shopper, one store marked "Fix"</h2>
+        <span class="lbl" id="st-lbl">The store's main problem</span>
+        <div class="seg" role="radiogroup" aria-labelledby="st-lbl">
+          <input type="radio" name="stype" id="st-basket" value="basket" checked><label for="st-basket">Small baskets</label>
+          <input type="radio" name="stype" id="st-hours" value="hours"><label for="st-hours">Low density</label>
+          <input type="radio" name="stype" id="st-rider" value="rider"><label for="st-rider">High delivery cost</label>
+        </div>
+        <span class="lbl" id="m-lbl">The store</span>
+        <div class="seg" role="radiogroup" aria-labelledby="m-lbl">
+          <input type="radio" name="mode" id="m-today" value="today"><label for="m-today">Today</label>
+          <input type="radio" name="mode" id="m-fix" value="fix" checked><label for="m-fix">After the fix</label>
+        </div>
+        <div class="howto" id="howto" aria-live="polite"></div>
+        <p class="record-head" id="rec-head">What the scorecard says about this store</p>
+        <ol class="record" id="record"></ol>
+      </div>
+      <div class="phone">
+        <div class="ph-status" aria-hidden="true"><span>9:41</span><span>4G 76%</span></div>
+        <div class="appbar"><img src="logo.png" alt="Swiggy" width="96" height="18"><span class="im">Instamart</span><span class="where" id="ph-where">Home</span></div>
+        <div class="eta"><b id="ph-eta">– mins</b><span id="ph-eta-note">delivery</span></div>
+        <div class="ph-scroll">
+          <div class="screen" id="screen" aria-live="polite"></div>
+          <div class="screen" aria-hidden="true" style="padding-top:0">
+            <div class="sw-card"><h3>Need help?</h3><div class="ph-chips"><span class="ph-chip">Order issues</span><span class="ph-chip">Delivery time</span><span class="ph-chip">Refunds</span></div></div>
+            <div class="sw-card"><h3>Delivering to</h3><div class="sw-sub">Home. The rider calls before arriving.</div></div>
+          </div>
+        </div>
+        <div class="ph-pay" id="ph-pay"><div class="amt" id="ph-amt">–<small>to pay</small></div><button class="sw-btn" id="place">Place order</button></div>
+        <div class="ph-nav" aria-hidden="true"><span>Home</span><span>Categories</span><span class="on">Cart</span><span>Account</span></div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="sc-title" hidden>
+      <span class="side-tag">Instamart team view</span>
+      <div class="panel">
+        <div class="panel-bar">Store scorecard <span id="updated">internal</span></div>
+        <div class="panel-body">
+          <h2 id="sc-title">Which stores cover their costs, and why the others don't</h2>
+          <p class="src-note" id="src-note">Synthetic, not Swiggy data.</p>
+          <div class="controls">
+            <div><label class="lbl" for="tier">City tier</label>
+              <select id="tier"><option value="all">All tiers</option><option>Metro</option><option>Tier 2</option><option>Tier 3</option></select></div>
+            <div><label class="lbl" for="band">Band</label>
+              <select id="band"><option value="all">All bands</option><option>Exit</option><option>Fix</option><option>Ramping</option><option>Keep</option></select></div>
+            <div><label class="lbl" for="d-basket">Basket size change <output id="o-basket">0%</output></label>
+              <input type="range" id="d-basket" min="-10" max="10" step="1" value="0"></div>
+            <div><label class="lbl" for="d-cost">Delivery cost per order <output id="o-cost">+₹0</output></label>
+              <input type="range" id="d-cost" min="-10" max="15" step="1" value="0"></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi hl"><div class="label" id="l-be">Break-even orders per store per day</div><b id="k-be">–</b><div class="note" id="n-be"></div></div>
+            <div class="kpi"><div class="label">Stores by band</div><b id="k-bands">–</b><div class="bands" id="bandbar" aria-hidden="true"></div><div class="note" id="n-bands"></div></div>
+            <div class="kpi"><div class="label">Lost a month by the bottom 10%</div><b id="k-dec">–</b><div class="note" id="n-dec"></div></div>
+          </div>
+          <table>
+            <thead><tr>
+              <th class="n hide-sm">#</th><th>Store</th><th class="n">Orders a day</th><th class="n hide-sm">Basket</th>
+              <th class="n hide-sm">Delivery per order</th><th class="n">A month</th><th>Band</th><th class="hide-sm">Main driver and fix</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <button class="btn more" id="more">Show all stores</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar" id="verify-bar">Check the numbers <span>source</span></div>
+        <div class="panel-body verify">
+          <p>The sample records are in the CSV files; these SQL queries produce every number on this page.</p>
+          <ul>
+            <li><a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/sql/queries.sql#L40-L103" target="_blank" rel="noopener">Store scorecard SQL</a> (contribution, age adjustment, band, main driver)</li>
+            <li><a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/sql/queries.sql#L105-L121" target="_blank" rel="noopener">Break-even by tier SQL</a> and <a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/sql/queries.sql#L123-L139" target="_blank" rel="noopener">bottom decile SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/sql/queries.sql#L141-L156" target="_blank" rel="noopener">City roll-up SQL</a> and <a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/sql/queries.sql#L158-L165" target="_blank" rel="noopener">fix by cluster SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/data/stores.csv" target="_blank" rel="noopener">data/stores.csv</a>, <a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/data/store_weeks.csv" target="_blank" rel="noopener">data/store_weeks.csv</a>, <a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/data/fix_trials.csv" target="_blank" rel="noopener">data/fix_trials.csv</a> and <a href="https://github.com/Aditya2705gupta/swiggy-which-dark-stores-earn-their-keep-an-ins/blob/main/data/store_clusters.csv" target="_blank" rel="noopener">data/store_clusters.csv</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel-bar">Break-even by tier <span>internal</span></div>
+          <div class="panel-body">
+            <table>
+              <thead><tr><th>Tier</th><th class="n">Median store</th><th class="n">Break-even</th><th class="n">Below it</th></tr></thead>
+              <tbody id="tierrows"></tbody>
+            </table>
+            <p class="sub" style="margin:10px 0 0">Orders per store per day. Moves with the sliders above.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-bar">Which fix worked for similar stores <span>past pilots</span></div>
+          <div class="panel-body">
+            <table>
+              <thead><tr><th>Stores like this</th><th>Best fix</th><th class="n">Gain per order</th><th class="n hide-sm">Pilots</th></tr></thead>
+              <tbody id="fixrows"></tbody>
+            </table>
+            <p class="sub" style="margin:10px 0 0" id="fix-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar">Exit the city or the store? <span>internal</span></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>City</th><th class="n hide-sm">Stores</th><th class="n">Losing</th><th class="n">City a month</th><th>Call</th></tr></thead>
+            <tbody id="cityrows"></tbody>
+          </table>
+          <p class="sub" style="margin:10px 0 0" id="city-note"></p>
+        </div>
+      </div>
+
     </section>
   </main>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Which dark stores earn their keep: an Instamart viability scorecard</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Which dark stores earn their keep</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
   <script>
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
     const intro = document.getElementById("intro");
     fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
       const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      document.getElementById("intro-body").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join("");
+      document.getElementById("intro-body").innerHTML = rows.map(() => "<dt></dt><dd></dd>").join("");
+      document.querySelectorAll("#intro-body dt").forEach((dt, n) => (dt.textContent = rows[n][0]));
       document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
-      if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
+      if (!navigator.webdriver && !localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
 
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const num = (v) => Math.round(v).toLocaleString("en-IN");
+    const inr = (v) => { const a = Math.abs(v), s = v < 0 ? "−₹" : "₹";
+      return a >= 1e7 ? `${s}${(a / 1e7).toFixed(2)} crore` : a >= 1e5 ? `${s}${(a / 1e5).toFixed(1)} lakh` : `${s}${num(a)}`; };
+    const NET = 0.14;  // what each extra rupee of basket adds: take rate 17% minus discounts 3% (same as the SQL)
+    const FIX = { assortment: "Wider assortment", hours: "Shorter hours", rider_model: "Pooled riders" };
+    const TYPE = { basket: ["Small baskets", "assortment"], hours: ["Low density", "hours"], rider: ["High delivery cost", "rider_model"] };
+    const RIDER_ETA = 3;  // assumption: pooled riders batch orders, so the promise gets 3 minutes longer
+    let V = null, EX = {};  // views from loadData(); the example store for each problem
+
+    // ---- Customer view: one shopper at a "Fix" store, today and after the fix ----
+    let stype = "basket", mode = "fix", placed = false;
+    const ITEMS = [["Toned milk, 1 l", 68], ["Whole wheat bread", 50], ["Eggs, pack of 6", 54], ["Paneer, 200 g", 95, "basket"], ["Greek yoghurt, 100 g", 60, "basket"], ["Bananas, 6 pcs", 48]];
+    const close = (h) => { const c = (6 + h) % 24; return c === 0 ? "12 midnight" : c < 12 ? `${c} am` : c === 12 ? "12 noon" : `${c - 12} pm`; };
+    const gainFor = (r, fix) => (V.fix_by_cluster.find((f) => f.cluster_name === r.cluster_name && f.fix === fix) || { gain_per_order: 0 }).gain_per_order;
+    function render() {
+      const r = EX[stype];
+      if (!r) return;
+      const fixed = mode === "fix", fix = TYPE[stype][1];
+      const eta = r.eta_min + (fixed && stype === "rider" ? RIDER_ETA : 0);
+      const hours = fixed && stype === "hours" ? 17 : r.open_hours;
+      const skus = fixed && stype === "basket" ? r.tier_skus : r.skus_listed;
+      const oos = (it) => it[2] === "basket" && stype === "basket" && !fixed;
+      const total = ITEMS.filter((it) => !oos(it)).reduce((s, it) => s + it[1], 0) + 10;
+      $("ph-eta").textContent = `${eta} mins`;
+      $("ph-eta-note").textContent = fixed && stype === "rider" ? "delivery, riders shared with nearby orders" : "delivery";
+      $("ph-where").textContent = r.city;
+      $("ph-amt").innerHTML = `₹${num(total)}<small>to pay</small>`;
+      $("place").disabled = placed;
+      $("place").textContent = placed ? "Order placed" : "Place order";
+      $("place").classList.toggle("pulse", !placed);
+      $("screen").innerHTML = (placed ? `<div class="sw-card done-card"><h3>Order placed, arriving in ${eta} mins</h3><div>Packed at your nearest Instamart store.</div></div>` : "") + `
+        <div class="sw-card"><div class="sw-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><h3>Open 6 am to ${close(hours)}</h3><div class="sw-sub">${num(skus)} items in your nearest store</div></div></div></div>
+        <div class="sw-card"><h3>Your cart</h3>
+          ${ITEMS.map((it) => `<div class="item ${oos(it) ? "oos" : ""}"><span class="nm">${esc(it[0])}${oos(it) ? '<span class="tag">Out of stock, removed</span>' : ""}</span><span class="pr">₹${it[1]}</span></div>`).join("")}
+        </div>
+        <div class="sw-card"><h3>Bill details</h3><div class="bill">
+          <span>Item total</span><span class="num">₹${num(total - 10)}</span><span>Delivery and handling</span><span class="num">₹10</span>
+          <span class="t">To pay</span><span class="t num">₹${num(total)}</span></div></div>`;
+
+      const gain = gainFor(r, fix), after = r.contribution_month + gain * r.orders_day * 30;
+      const gap = -r.contribution_month, closed = gap > 0 ? Math.min(100, (100 * gain * r.orders_day * 30) / gap) : 100;
+      const row = (k, v, sub, cls = "") => `<li class="${cls}"><b>${k}</b><span>${v}${sub ? `<small>${sub}</small>` : ""}</span></li>`;
+      $("rec-head").textContent = `What the scorecard says about store ${r.store_id} (${r.city}, ${r.age_months} months old)`;
+      $("record").innerHTML = [
+        row("Orders a day", num(r.orders_day), `needs ${num(r.breakeven_orders_day)} to break even; tier median ${num(r.tier_orders_day)}`, stype === "hours" ? "now" : ""),
+        row("Basket", `₹${num(r.aov)}`, `tier median ₹${num(r.tier_aov)}; ${num(r.skus_listed)} items listed against ${num(r.tier_skus)}`, stype === "basket" ? "now" : ""),
+        row("Delivery cost per order", `₹${r.delivery_po.toFixed(1)}`, `tier median ₹${r.tier_delivery_po.toFixed(1)}`, stype === "rider" ? "now" : ""),
+        row("Contribution a month", `<span class="neg">${inr(r.contribution_month)}</span>`, `after rent, staff, riders, packing and discounts`),
+        row("Band", `<span class="badge ${r.band}">${r.band}</span>`, `main driver: ${r.main_driver.toLowerCase()}`),
+        row("Fix for similar stores", FIX[fix], `+₹${gain.toFixed(1)} per order in past pilots at "${r.cluster_name.toLowerCase()}" stores`, fixed ? "now" : ""),
+        row("After the fix", `<span class="${after >= 0 ? "pos" : "neg"}">${inr(after)}</span>`, `closes ${Math.round(closed)}% of the gap${after < 0 ? "; recheck in 8 weeks, exit if it has not moved" : ""}`, fixed ? "now" : ""),
+      ].join("");
+      const shopper = { basket: "two items in this cart are out of stock, so the basket stays small", hours: "the store stays open till 2 am for very few late orders", rider: "each rider carries one order, so every delivery is expensive" }[stype];
+      const after_ = { basket: "the wider range keeps paneer and yoghurt in stock, so the basket grows", hours: "the store closes at 11 pm; a few late-night shoppers lose out", rider: `riders are shared, so the promise is ${RIDER_ETA} minutes longer` }[stype];
+      const tip = !placed ? (fixed ? `After the fix: ${after_}. Tap "Place order" in the phone.` : `Today: ${shopper}. Tap "Place order" in the phone.`)
+        : fixed ? `That is the shopper's side of the fix. Now tap "Today" above to see the same cart as it is now.`
+        : `Now pick another problem above, or flip the switch to the Instamart team view to see all 200 stores.`;
+      $("howto").innerHTML = "<b>How to try it</b>";
+      $("howto").append(tip);
+    }
+    $("place").onclick = () => { placed = true; track("step_done", { step: "order_placed", mode, store: stype }); render(); };
+    document.querySelectorAll("input[name=mode]").forEach((x) => (x.onchange = () => { mode = x.value; placed = false; track("step_done", { step: `mode_${mode}` }); render(); }));
+    document.querySelectorAll("input[name=stype]").forEach((x) => (x.onchange = () => { stype = x.value; placed = false; track("feature_used", { feature: `store_${stype}` }); render(); }));
+
+    // ---- One switch between the customer view (default) and the Instamart team view ----
+    function showView(which) {
+      const team = which === "team";
+      $("cust").hidden = team; $("team").hidden = !team;
+      $("viewtoggle").setAttribute("aria-checked", team);
+      document.querySelector(".side-c").classList.toggle("on", !team);
+      document.querySelector(".side-t").classList.toggle("on", team);
+      $("live-hint").textContent = team ? "Move the sliders: every band, break-even and loss recomputes." : "One shopper at a store the scorecard marks \"Fix\".";
+      track("feature_used", { feature: "switch_view", view: which });
+    }
+    $("viewtoggle").onclick = () => showView($("team").hidden ? "team" : "cust");
+    document.querySelectorAll(".viewswitch .side").forEach((e) => (e.onclick = () => showView(e.dataset.view)));
+    if (location.hash === "#team") showView("team");
+
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      $("themetoggle").setAttribute("aria-checked", dark);
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    $("themetoggle").onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
+    setTheme(document.documentElement.dataset.theme === "dark");
+
+    // ---- Team view: the scorecard, recomputed for the two sliders with the same rules as the SQL ----
+    let showAll = false;
+    function score(r, b, d) {
+      if (!b && !d) return r;   // at zero, the SQL's own numbers
+      const margin = r.margin_po + r.aov * b * NET - d;
+      const c = r.orders_day * 30 * margin - r.fixed_cost_month;
+      const mature = r.orders_day / r.ramp_factor * 30 * margin - r.fixed_cost_month;
+      const gD = Math.max(r.tier_orders_day - r.orders_day, 0) * 30 * Math.max(margin, 0);
+      const gB = r.orders_day * 30 * Math.max(r.tier_aov - r.aov, 0) * (1 + b) * NET;
+      const gC = r.orders_day * 30 * Math.max(r.delivery_po - r.tier_delivery_po, 0);
+      const g = Math.max(gD, gB, gC);
+      const band = c >= 0 ? "Keep" : r.age_months < 9 && mature >= 0 ? "Ramping" : c + g >= 0 ? "Fix" : "Exit";
+      const main_driver = g === 0 ? "None" : gD >= Math.max(gB, gC) ? "Low density" : gB >= gC ? "Small baskets" : "High delivery cost";
+      return { ...r, aov: r.aov * (1 + b), delivery_po: r.delivery_po + d, margin_po: margin, contribution_month: c,
+        breakeven_orders_day: margin > 0 ? r.fixed_cost_month / (30 * margin) : null, band, main_driver };
+    }
+    const BANDS = ["Exit", "Fix", "Ramping", "Keep"], BAND_COL = { Exit: "var(--neg)", Fix: "var(--warn)", Ramping: "var(--info)", Keep: "var(--pos)" };
+    function team() {
+      if (!V) return;
+      const b = +$("d-basket").value / 100, d = +$("d-cost").value;
+      $("o-basket").textContent = `${b > 0 ? "+" : ""}${Math.round(b * 100)}%`;
+      $("o-cost").textContent = `${d < 0 ? "−" : "+"}₹${Math.abs(d)}`;
+      const all = V.store_scorecard.map((r) => score(r, b, d)).sort((x, y) => x.contribution_month - y.contribution_month);
+      const tierSel = $("tier").value, bandSel = $("band").value;
+      const inTier = all.filter((r) => tierSel === "all" || r.city_tier === tierSel);
+
+      // break-even by tier: average fixed cost over the order-weighted margin (as in tier_breakeven SQL)
+      const tiers = ["Metro", "Tier 2", "Tier 3"].map((t) => {
+        const s = all.filter((r) => r.city_tier === t), od = s.map((r) => r.orders_day).sort((x, y) => x - y);
+        const m = s.reduce((a, r) => a + r.orders_day * r.margin_po, 0) / s.reduce((a, r) => a + r.orders_day, 0);
+        const f = s.reduce((a, r) => a + r.fixed_cost_month, 0) / s.length;
+        const med = od.length % 2 ? od[(od.length - 1) / 2] : (od[od.length / 2 - 1] + od[od.length / 2]) / 2;
+        const sql = V.tier_breakeven.find((x) => x.city_tier === t);
+        if (!b && !d) return { t, med: sql.median_orders_day, be: sql.breakeven_orders_day, below: sql.pct_below_breakeven };  // the SQL's own numbers
+        return { t, med, be: m > 0 ? f / (30 * m) : null, below: (100 * s.filter((r) => r.orders_day * 30 * r.margin_po < r.fixed_cost_month).length) / s.length };
+      });
+      $("tierrows").innerHTML = tiers.map((x) => `<tr><td>${x.t}</td><td class="n">${num(x.med)}</td><td class="n"><b>${x.be ? num(x.be) : "never"}</b></td><td class="n">${Math.round(x.below)}% of stores</td></tr>`).join("");
+      if (tierSel === "all") {
+        $("l-be").textContent = "Break-even orders per store per day";
+        $("k-be").textContent = tiers.map((x) => (x.be ? num(x.be) : "–")).join(" / ");
+        $("n-be").textContent = "Metro / Tier 2 / Tier 3";
+      } else {
+        const x = tiers.find((y) => y.t === tierSel);
+        $("l-be").textContent = `Break-even orders per day, ${tierSel}`;
+        $("k-be").textContent = x.be ? num(x.be) : "never";
+        $("n-be").textContent = `the median ${tierSel} store gets ${num(x.med)}`;
+      }
+      const counts = Object.fromEntries(BANDS.map((k) => [k, inTier.filter((r) => r.band === k).length]));
+      $("k-bands").textContent = `${counts.Exit} exit, ${counts.Fix} fix`;
+      $("bandbar").innerHTML = BANDS.map((k) => `<i style="width:${(100 * counts[k]) / inTier.length}%;background:${BAND_COL[k]}"></i>`).join("");
+      $("n-bands").textContent = `${counts.Ramping} ramping, ${counts.Keep} keep, of ${inTier.length}`;
+      const bottom = all.slice(0, Math.round(all.length / 10)), lost = bottom.reduce((a, r) => a + r.contribution_month, 0);
+      const losses = all.filter((r) => r.contribution_month < 0).reduce((a, r) => a + r.contribution_month, 0);
+      $("k-dec").textContent = inr(lost);
+      $("n-dec").textContent = `${bottom.length} stores, ${((100 * lost) / losses).toFixed(1)}% of all store losses`;
+
+      const list = inTier.filter((r) => bandSel === "all" || r.band === bandSel);
+      const shown = showAll ? list : list.slice(0, 12);
+      $("rows").innerHTML = shown.length ? shown.map((r) => {
+        const be = r.breakeven_orders_day, max = Math.max(r.orders_day, be || 0, 1);
+        const fix = r.band === "Fix" || r.band === "Exit" ? `${r.main_driver}<div class="sub">${r.band === "Fix" ? `try: ${FIX[r.suggested_fix].toLowerCase()}` : "no single fix closes the gap"}</div>` : `<span class="sub">${r.band === "Ramping" ? "on the ramp curve, recheck at 9 months" : "covers its costs"}</span>`;
+        return `<tr><td class="n hide-sm">${all.indexOf(r) + 1}</td>
+          <td><b>${r.store_id}</b><div class="sub">${esc(r.city)}, ${r.age_months} mo</div></td>
+          <td class="n">${num(r.orders_day)}<div class="meter" title="needs ${be ? num(be) : "more margin"}"><i class="${be && r.orders_day < be ? "under" : ""}" style="width:${(100 * r.orders_day) / max}%"></i>${be ? `<u style="left:${(100 * be) / max}%"></u>` : ""}</div><div class="sub">needs ${be ? num(be) : "–"}</div></td>
+          <td class="n hide-sm">₹${num(r.aov)}</td><td class="n hide-sm">₹${r.delivery_po.toFixed(1)}</td>
+          <td class="n ${r.contribution_month < 0 ? "neg" : ""}">${inr(r.contribution_month)}</td>
+          <td><span class="badge ${r.band}">${r.band}</span></td><td class="hide-sm">${fix}</td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="empty">No stores in this tier and band. Pick "All bands" or another tier.</td></tr>`;
+      $("more").hidden = list.length <= 12;
+      $("more").textContent = showAll ? "Show the 12 biggest losses" : `Show all ${list.length} stores`;
+    }
+    $("tier").addEventListener("change", () => { team(); track("step_done", { step: "tier_filter" }); });
+    $("band").addEventListener("change", () => { team(); track("step_done", { step: "band_filter" }); });
+    ["d-basket", "d-cost"].forEach((id) => $(id).addEventListener("input", () => { team(); track("feature_used", { feature: id }); }));
+    $("more").onclick = () => { showAll = !showAll; team(); };
+
+    loadData().then((d) => {
+      V = d.views;
+      const sc = V.store_scorecard, dec = V.bottom_decile[0], t3 = V.tier_breakeven.find((t) => t.city_tier === "Tier 3");
+      for (const [k, [driver]] of Object.entries(TYPE)) {
+        const pool = sc.filter((r) => r.main_driver === driver && r.city_tier !== "Metro");
+        EX[k] = pool.find((r) => r.band === "Fix") || pool[0];
+      }
+      $("s-num").textContent = inr(-dec.contribution_month).replace("₹", "₹");
+      $("s-text").firstChild.textContent = `lost a month by the bottom 10% of stores, ${dec.pct_of_all_losses}% of all store losses`;
+      $("s-small").textContent = `${dec.stores} of ${sc.length} stores; synthetic data, unit costs are my assumptions`;
+      const cities = V.city_rollup, dead = cities.filter((c) => c.from_profitable_stores === null);
+      $("flow-note").textContent = `A Tier 3 store needs ${num(t3.breakeven_orders_day)} orders a day to break even; the median one gets ${num(t3.median_orders_day)}. Only ${dead.length} of ${cities.length} cities have no store that covers its costs.`;
+      $("src-note").textContent = `Synthetic, not Swiggy data: ${sc.length} stores in ${cities.length} cities, 12 weeks to 20 Dec 2026, scaled to about 990 orders per store per day and a ₹700 basket (public FY26 figures). Rent, rider and margin rates are my assumptions.`;
+      if (d.fetched_at) $("updated").textContent = `Data last updated ${new Date(d.fetched_at.slice(0, 10) + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
+      const best = V.fix_by_cluster.filter((f) => f.fix_rank === 1);
+      $("fixrows").innerHTML = best.map((f) => `<tr><td>${esc(f.cluster_name)}</td><td>${FIX[f.fix]}</td><td class="n">+₹${f.gain_per_order.toFixed(1)}</td><td class="n hide-sm">${f.pilots}</td></tr>`).join("");
+      $("fix-note").textContent = "Stores grouped by demand pattern (KMeans on orders, basket, delivery cost and late-night share, each against the tier median).";
+      $("cityrows").innerHTML = cities.slice(0, 10).map((c) => `<tr><td style="white-space:nowrap">${esc(c.city)}</td><td class="n hide-sm">${c.stores}</td><td class="n">${c.losing_stores} of ${c.stores}</td>
+        <td class="n ${c.contribution_month < 0 ? "neg" : ""}">${inr(c.contribution_month)}</td>
+        <td>${c.from_profitable_stores === null ? '<span class="badge Exit">Exit city</span>' : '<span class="badge Fix">Close or fix stores</span>'}</td></tr>`).join("");
+      $("city-note").textContent = `The 10 cities losing the most. In ${dead.length} cities no store covers its costs; in the rest, the city has at least one store worth keeping.`;
+      render();
+      team();
+    }).catch(() => {
+      $("rows").innerHTML = `<tr><td colspan="8" class="empty">Could not load the store data. Reload the page; if it keeps failing, run ./check.sh to rebuild data.json.</td></tr>`;
+    });
   </script>
   <script src="guide.js"></script>
   <script>
-    // Step-by-step guide ("Prototype page layout" item 8 in build_project.md): one step per tap of the main
-    // journey, then the view switch and "Check the numbers". See the top of guide.js for the step format.
+    // Guide: one step at a time; it rings the next thing to tap and moves on when the visitor does it.
     Guide.init({
-      reset: () => {},
-      steps: [],
+      reset: () => { showView("cust"); $("st-basket").checked = true; stype = "basket"; $("m-fix").checked = true; mode = "fix"; placed = false; render();
+        $("tier").value = "all"; $("band").value = "all"; $("d-basket").value = 0; $("d-cost").value = 0; showAll = false; team(); },
+      steps: [
+        { el: "#place", text: "Tap \"Place order\" in the phone", why: "This store sells small baskets. After the fix it stocks the tier's usual range, so nothing in the cart is missing.", done: () => mode === "fix" && placed },
+        { el: "label[for=m-today]", text: "Now tap \"Today\" to compare", why: "The same cart at the same store as it is now.", done: () => mode === "today" },
+        { el: "#place", text: "Tap \"Place order\" again", why: "Two items are out of stock, so the basket and the store's margin stay small.", done: () => mode === "today" && placed },
+        { el: "label[for=st-hours]", text: "Pick \"Low density\"", why: "A store with too few orders for its hours. The fix has a cost for late-night shoppers.", done: () => stype === "hours" },
+        { el: "#viewtoggle", text: "Flip this switch to the Instamart team view", why: "All 200 stores, banded keep, ramping, fix or exit.", done: () => !$("team").hidden },
+        { el: "#tier", text: "Pick a city tier", why: "Break-even orders a day for that tier, against its median store.", done: () => $("tier").value !== "all" },
+        { el: "#d-cost", text: "Drag the delivery cost slider", why: "Every band, break-even and loss recomputes. Higher rider cost pushes more stores to exit.", done: () => +$("d-cost").value !== 0 },
+        { el: "#verify-bar", text: "Every number links to its SQL and CSV here", why: "That's the whole prototype. Tap \"Guide me\" any time to go again.", finish: true },
+      ],
     });
   </script>
 </body>

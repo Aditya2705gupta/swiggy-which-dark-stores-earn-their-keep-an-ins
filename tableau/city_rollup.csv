@@ -1,0 +1,27 @@
+city,city_tier,stores,losing_stores,contribution_month,from_profitable_stores,loss_rank
+Tier 3 city 02,Tier 3,4,4,-1122352.0,,1
+Tier 2 city 05,Tier 2,7,5,-1117967.0,255987.0,2
+Tier 3 city 01,Tier 3,4,4,-893956.0,,3
+Tier 2 city 08,Tier 2,7,5,-886976.0,605619.0,4
+Tier 3 city 06,Tier 3,3,3,-822822.0,,5
+Tier 3 city 09,Tier 3,3,2,-720624.0,39287.0,6
+Tier 3 city 11,Tier 3,3,3,-677582.0,,7
+Tier 3 city 12,Tier 3,3,3,-472423.0,,8
+Tier 3 city 07,Tier 3,3,3,-453120.0,,9
+Tier 2 city 04,Tier 2,7,3,-389405.0,953546.0,10
+Tier 3 city 08,Tier 3,3,2,-288704.0,159200.0,11
+Tier 2 city 09,Tier 2,7,3,-267894.0,1329215.0,12
+Tier 3 city 10,Tier 3,3,2,-256369.0,169378.0,13
+Tier 2 city 10,Tier 2,7,3,-235607.0,906943.0,14
+Tier 3 city 05,Tier 3,3,2,-161467.0,35886.0,15
+Tier 2 city 07,Tier 2,7,3,39681.0,1016744.0,16
+Tier 3 city 03,Tier 3,4,2,83083.0,523061.0,17
+Tier 3 city 04,Tier 3,4,1,144765.0,481667.0,18
+Tier 2 city 01,Tier 2,7,4,226966.0,1407398.0,19
+Tier 2 city 03,Tier 2,7,3,582299.0,1171566.0,20
+Tier 2 city 06,Tier 2,7,3,592090.0,1343830.0,21
+Tier 2 city 02,Tier 2,7,4,781038.0,2115183.0,22
+Metro 4,Metro,22,4,11110397.0,13566268.0,23
+Metro 2,Metro,23,3,15936641.0,17282773.0,24
+Metro 1,Metro,23,3,17598694.0,18665800.0,25
+Metro 3,Metro,22,3,18747682.0,19368059.0,26
